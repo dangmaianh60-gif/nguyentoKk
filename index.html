@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Kali (K)</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #f2f6fa;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(135deg, #ffb347, #ff5f6d);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 700;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+
+    .card {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+        margin-top: 0;
+        color: #c0392b;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        background: #e67e22;
+        color: white;
+        cursor: pointer;
+        margin-right: 10px;
+        font-size: 14px;
+        transition: 0.25s;
+    }
+
+    button:hover {
+        background: #d35400;
+    }
+
+    ul { margin-top: 8px; }
+
+    pre {
+        background: #ecf0f1;
+        padding: 10px 15px;
+        border-radius: 6px;
+    }
+
+    .property-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .property-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .property-table td:first-child {
+        font-weight: 600;
+        width: 40%;
+    }
+
+    /* =============== MÔ HÌNH ELECTRON =============== */
+
+    .atom-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .atom {
+        position: relative;
+        width: 360px;
+        height: 360px;
+    }
+
+    .nucleus {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        background: #c0392b;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 22px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 15px rgba(0,0,0,0.4) inset;
+    }
+
+    .orbit {
+        position: absolute;
+        border: 2px solid #e67e22;
+        border-radius: 50%;
+        animation: rotate linear infinite;
+    }
+
+    .electron {
+        width: 15px;
+        height: 15px;
+        background: #e74c3c;
+        border-radius: 50%;
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .orbit.k   { width: 120px; height: 120px; top: 120px; left: 120px; animation-duration: 3s; }
+    .orbit.l   { width: 200px; height: 200px; top: 80px;  left: 80px;  animation-duration: 5s; }
+    .orbit.m   { width: 280px; height: 280px; top: 40px;  left: 40px;  animation-duration: 7s; }
+    .orbit.n   { width: 350px; height: 350px; top: 5px;   left: 5px;   animation-duration: 9s; }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Nguyên tố Kali (K)</h1>
+</header>
+
+<div class="container">
+
+<!-- PHÁT ÂM -->
+<div class="card">
+    <h2><i class="fa-solid fa-volume-high"></i> Phát âm tên nguyên tố</h2>
+    <button onclick="speak('potassium','en-GB')"><i class="fa-solid fa-headphones"></i> Anh (UK)</button>
+    <button onclick="speak('potassium','en-US')"><i class="fa-solid fa-microphone"></i> Mỹ (US)</button>
+    <button onclick="speak('ka-li','vi-VN')"><i class="fa-solid fa-language"></i> Tiếng Việt</button>
+</div>
+
+<script>
+function speak(text, lang){
+    const s = new SpeechSynthesisUtterance(text);
+    s.lang = lang;
+    speechSynthesis.speak(s);
+}
+</script>
+
+<!-- MÔ HÌNH ELECTRON -->
+<div class="card">
+    <h2><i class="fa-solid fa-atom"></i> Mô hình nguyên tử K (Electron quay động)</h2>
+
+    <div class="atom-container">
+        <div class="atom">
+            <div class="nucleus">K<br>Z=19</div>
+
+            <!-- Orbit K: 2e -->
+            <div class="orbit k">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(60px);"></div>
+            </div>
+
+            <!-- Orbit L: 8e -->
+            <div class="orbit l">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(45deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(90deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(135deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(225deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(270deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(315deg) translateX(100px);"></div>
+            </div>
+
+            <!-- Orbit M: 8e -->
+            <div class="orbit m">
+                <!-- 8 e bố trí đều -->
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(45deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(90deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(135deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(225deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(270deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(315deg) translateX(140px);"></div>
+            </div>
+
+            <!-- Orbit N: 1e -->
+            <div class="orbit n">
+                <div class="electron"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- THÔNG TIN CƠ BẢN -->
+<div class="card">
+    <h2><i class="fa-solid fa-book"></i> Thông tin cơ bản</h2>
+    <table class="property-table">
+        <tr><td>Ký hiệu hoá học</td><td>K</td></tr>
+        <tr><td>Tên tiếng Việt</td><td>Kali</td></tr>
+        <tr><td>Tên tiếng Anh</td><td>Potassium</td></tr>
+        <tr><td>Phiên âm</td><td>/pəˈtæsiəm/</td></tr>
+        <tr><td>Số hiệu nguyên tử</td><td>19</td></tr>
+        <tr><td>Nguyên tử khối</td><td>39.098</td></tr>
+        <tr><td>Độ âm điện</td><td>0.82</td></tr>
+        <tr><td>Nhóm</td><td>IA (Nhóm 1 – kim loại kiềm)</td></tr>
+        <tr><td>Chu kì</td><td>4</td></tr>
+        <tr><td>Cấu hình electron</td><td>1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹</td></tr>
+        <tr><td>Số oxi hoá</td><td>+1</td></tr>
+    </table>
+</div>
+
+<!-- TÍNH CHẤT VẬT LÍ -->
+<div class="card">
+    <h2><i class="fa-solid fa-flask"></i> Tính chất vật lí</h2>
+    <ul>
+        <li>Kim loại mềm, có thể cắt bằng dao.</li>
+        <li>Màu trắng bạc nhưng nhanh chóng xỉn khi tiếp xúc không khí.</li>
+        <li>Khối lượng riêng: 0.86 g/cm³ – rất nhẹ.</li>
+        <li>Nhiệt độ nóng chảy: 63.5°C.</li>
+        <li>Nhiệt độ sôi: 759°C.</li>
+        <li>Dẫn điện và dẫn nhiệt tốt.</li>
+        <li>Phản ứng mạnh với nước → cần bảo quản trong dầu hoả.</li>
+    </ul>
+</div>
+
+<!-- TÍNH CHẤT HOÁ HỌC -->
+<div class="card">
+    <h2><i class="fa-solid fa-fire-flame-simple"></i> Tính chất hoá học</h2>
+    <ul>
+        <li>Là kim loại kiềm → cực kỳ hoạt động mạnh.</li>
+        <li>Dễ dàng nhường 1 electron → tạo ion K⁺.</li>
+        <li>Phản ứng mãnh liệt với nước.</li>
+        <li>Phản ứng mạnh với oxi → K₂O, KO₂.</li>
+        <li>Bị oxi hoá nhanh trong không khí.</li>
+        <li>Phản ứng mạnh với halogen.</li>
+    </ul>
+</div>
+
+<!-- ỨNG DỤNG -->
+<div class="card">
+    <h2><i class="fa-solid fa-hammer"></i> Ứng dụng của Kali</h2>
+    <ul>
+        <li>Thành phần chính trong phân bón Kali (KCl, K₂SO₄).</li>
+        <li>Dùng trong sản xuất thuỷ tinh chịu nhiệt.</li>
+        <li>Dùng trong pin, hợp kim đặc biệt.</li>
+        <li>KOH dùng trong sản xuất xà phòng và hoá chất.</li>
+        <li>KNO₃ dùng trong thuốc súng và pháo hoa.</li>
+    </ul>
+</div>
+
+<!-- PHƯƠNG TRÌNH -->
+<div class="card">
+    <h2><i class="fa-solid fa-square-root-variable"></i> Một số phương trình phản ứng của K</h2>
+
+    <h3>1. Với nước</h3>
+    <pre>2K + 2H₂O → 2KOH + H₂↑</pre>
+
+    <h3>2. Với oxi</h3>
+    <pre>4K + O₂ → 2K₂O</pre>
+    <pre>K + O₂ → KO₂</pre>
+
+    <h3>3. Với halogen</h3>
+    <pre>2K + Cl₂ → 2KCl</pre>
+    <pre>2K + Br₂ → 2KBr</pre>
+
+    <h3>4. Với lưu huỳnh</h3>
+    <pre>2K + S → K₂S</pre>
+
+    <h3>5. Với axit</h3>
+    <pre>2K + 2HCl → 2KCl + H₂↑</pre>
+
+</div>
+
+</div>
+
+</body>
+</html>
